@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI研修｜株式会社てんかい</title>
+<meta name="description" content="経営層から現場社員まで、レベル別・職種別のAI研修プログラム。社内講師育成にも対応いたします。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/common.css">
+<style>
+.tr-intro{ background: #fff; padding: 100px 0; }
+.tr-intro-grid{ display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.tr-intro h2{ font-size: 36px; color: var(--navy); line-height: 1.5; margin: 0 0 24px; letter-spacing: .04em; }
+.tr-intro p{ color: var(--gray-700); line-height: 2.2; margin: 0 0 16px; }
+.tr-intro-img{
+  aspect-ratio: 5/4;
+  background: url('https://images.unsplash.com/photo-1543269865-cbf427effbad?w=1400&auto=format&fit=crop&q=80') center/cover;
+  position: relative;
+  box-shadow: var(--shadow-lg);
+}
+.tr-intro-img::before{ content:""; position:absolute; inset: -16px -16px 16px 16px; border: 1px solid var(--blue); z-index:-1; }
+
+.tr-programs{ background: var(--gray-50); padding: 100px 0; }
+.prog-grid{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.prog-card{
+  background: #fff; padding: 48px 36px;
+  border-top: 4px solid var(--navy);
+  position: relative;
+}
+.prog-card.tier-1{ border-top-color: var(--blue); }
+.prog-card .tier{
+  display: inline-block;
+  font-size: 11px; letter-spacing: .25em; color: var(--blue); font-weight: 700;
+  margin-bottom: 16px;
+}
+.prog-card h3{ font-size: 24px; color: var(--navy); margin: 0 0 8px; letter-spacing: .04em; }
+.prog-card .target{ font-size: 13px; color: var(--gray-500); margin: 0 0 24px; }
+.prog-card .info{
+  background: var(--gray-50); padding: 16px 20px; margin-bottom: 24px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 12px;
+}
+.prog-card .info > div .l{ color: var(--gray-500); letter-spacing: .15em; font-size: 10px; }
+.prog-card .info > div .v{ color: var(--navy); font-weight: 700; margin-top: 4px; font-size: 13px; }
+.prog-card ul{ list-style: none; padding: 0; margin: 0; }
+.prog-card ul li{ padding: 8px 0; font-size: 13px; color: var(--gray-700); border-bottom: 1px dotted var(--gray-200); }
+.prog-card ul li::before{ content: "▸ "; color: var(--blue); font-weight: 700; }
+
+.tr-curriculum{ background: var(--navy); color: #fff; padding: 100px 0; }
+.tr-curriculum .section-title{ color: #fff; }
+.tr-curriculum .section-eyebrow{ color: var(--blue-2); }
+.curr-table{
+  background: var(--navy-2); border: 1px solid rgba(255,255,255,.1);
+  max-width: 920px; margin: 0 auto;
+}
+.curr-row{
+  display: grid; grid-template-columns: 80px 1fr 200px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  padding: 24px 32px; align-items: center;
+}
+.curr-row:last-child{ border-bottom: none; }
+.curr-row.head{ background: rgba(0,0,0,.2); padding: 16px 32px; font-size: 11px; letter-spacing: .2em; color: var(--blue-2); font-weight: 700; }
+.curr-row .day{ font-family: "Noto Serif JP", serif; font-size: 22px; color: var(--blue-2); font-weight: 700; }
+.curr-row .ttl{ font-size: 16px; font-weight: 500; }
+.curr-row .ttl small{ display: block; color: rgba(255,255,255,.6); font-size: 12px; margin-top: 4px; }
+.curr-row .dur{ font-size: 12px; color: rgba(255,255,255,.7); text-align: right; }
+
+.tr-format{ background: #fff; padding: 100px 0; }
+.fmt-grid{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.fmt-card{
+  background: var(--gray-50); padding: 40px 32px; text-align: center;
+}
+.fmt-card .icon{
+  width: 72px; height: 72px; margin: 0 auto 24px;
+  background: #fff; color: var(--blue);
+  display: grid; place-items: center;
+  box-shadow: var(--shadow-sm);
+}
+.fmt-card h3{ font-size: 18px; color: var(--navy); margin: 0 0 12px; }
+.fmt-card p{ font-size: 13px; color: var(--gray-500); line-height: 1.9; margin: 0; }
+
+@media (max-width: 960px){
+  .tr-intro-grid, .prog-grid, .fmt-grid{ grid-template-columns: 1fr; gap: 40px; }
+  .curr-row{ grid-template-columns: 60px 1fr; }
+  .curr-row .dur{ grid-column: 2; text-align: left; margin-top: 8px; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a href="index.html" class="brand"><div class="brand-mark">天</div><div class="brand-text"><span class="ja">株式会社てんかい</span><span class="en">TENKAI Inc.</span></div></a>
+    <nav class="nav">
+      <a href="index.html">トップ</a><a href="services.html">サービス</a>
+      <a href="flow.html">導入の流れ</a><a href="cases.html">導入事例</a>
+      <a href="training.html" class="active">AI研修</a><a href="faq.html">FAQ</a>
+      <a href="company.html">会社概要</a><a href="contact.html" class="nav-cta">無料相談</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">HOME</a><span>／</span>AI研修</div>
+    <h1>AI研修</h1>
+    <span class="en">AI TRAINING PROGRAM</span>
+  </div>
+</section>
+
+<section class="tr-intro">
+  <div class="container">
+    <div class="tr-intro-grid">
+      <div class="reveal">
+        <span class="section-eyebrow" style="text-align:left;">TRAINING POLICY</span>
+        <h2>AIを「使える」社員を、<br>組織の標準にいたします。</h2>
+        <p>AI導入で最も難しいのは、「現場での定着」です。ツールを入れても、社員が使いこなせなければ意味がありません。</p>
+        <p>てんかいの研修は、座学ではなく実務で活きる演習中心。受講後すぐに現場で実践できる「型」をお届けいたします。経営層から新入社員まで、それぞれの立場に必要な内容をレベル別にご提供いたします。</p>
+      </div>
+      <div class="tr-intro-img reveal"></div>
+    </div>
+  </div>
+</section>
+
+<section class="tr-programs">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">PROGRAMS</span>
+      <h2 class="section-title">3つの研修プログラム</h2>
+      <p class="section-sub">役職・経験に応じて、最適なプログラムをご提供いたします。</p>
+    </div>
+
+    <div class="prog-grid">
+      <div class="prog-card tier-1 reveal">
+        <span class="tier">PROGRAM 01</span>
+        <h3>経営層向け<br>AI戦略研修</h3>
+        <p class="target">対象：経営者・役員・部門責任者様</p>
+        <div class="info">
+          <div><div class="l">DURATION</div><div class="v">半日 〜 1日</div></div>
+          <div><div class="l">FORMAT</div><div class="v">対面 / オンライン</div></div>
+        </div>
+        <ul>
+          <li>AI戦略の全体像と業界動向</li>
+          <li>ROI 試算と投資判断の考え方</li>
+          <li>組織変革のためのAI活用</li>
+          <li>競合他社の事例研究</li>
+        </ul>
+      </div>
+
+      <div class="prog-card reveal">
+        <span class="tier">PROGRAM 02</span>
+        <h3>管理職向け<br>AIマネジメント研修</h3>
+        <p class="target">対象：部長・課長・チームリーダー様</p>
+        <div class="info">
+          <div><div class="l">DURATION</div><div class="v">2日間</div></div>
+          <div><div class="l">FORMAT</div><div class="v">対面 / オンライン</div></div>
+        </div>
+        <ul>
+          <li>チームへのAI導入推進方法</li>
+          <li>業務プロセス再設計の手法</li>
+          <li>メンバー育成・評価の考え方</li>
+          <li>リスク管理・ガバナンス</li>
+        </ul>
+      </div>
+
+      <div class="prog-card reveal">
+        <span class="tier">PROGRAM 03</span>
+        <h3>現場社員向け<br>実践ハンズオン研修</h3>
+        <p class="target">対象：一般社員・実務担当者様</p>
+        <div class="info">
+          <div><div class="l">DURATION</div><div class="v">半日 × 4回</div></div>
+          <div><div class="l">FORMAT</div><div class="v">対面 / オンライン</div></div>
+        </div>
+        <ul>
+          <li>ChatGPT / Claude の基本操作</li>
+          <li>業務別プロンプト設計演習</li>
+          <li>実務での自動化テクニック</li>
+          <li>セキュリティ・情報管理</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tr-curriculum">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">CURRICULUM SAMPLE</span>
+      <h2 class="section-title">カリキュラム例（現場社員向け）</h2>
+      <p class="section-sub" style="color: rgba(255,255,255,.7);">実務に直結する、4回完結のプログラム例でございます。</p>
+    </div>
+
+    <div class="curr-table reveal">
+      <div class="curr-row head">
+        <div>DAY</div><div>CONTENT</div><div>DURATION</div>
+      </div>
+      <div class="curr-row">
+        <div class="day">01</div>
+        <div class="ttl">AI基礎と業務応用<small>生成AIの仕組み・できること／できないことの理解</small></div>
+        <div class="dur">3.5時間</div>
+      </div>
+      <div class="curr-row">
+        <div class="day">02</div>
+        <div class="ttl">プロンプト設計演習<small>業務別の実践テンプレート作成・改善ワークショップ</small></div>
+        <div class="dur">3.5時間</div>
+      </div>
+      <div class="curr-row">
+        <div class="day">03</div>
+        <div class="ttl">業務自動化の実装<small>メール対応・議事録・資料作成の自動化ハンズオン</small></div>
+        <div class="dur">3.5時間</div>
+      </div>
+      <div class="curr-row">
+        <div class="day">04</div>
+        <div class="ttl">運用とセキュリティ<small>情報管理・ガイドライン策定・社内展開のポイント</small></div>
+        <div class="dur">3.5時間</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tr-format">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">FORMATS</span>
+      <h2 class="section-title">柔軟な実施形態</h2>
+    </div>
+    <div class="fmt-grid">
+      <div class="fmt-card reveal">
+        <div class="icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="14"/><path d="M8 21h8M12 18v3"/></svg></div>
+        <h3>対面研修</h3>
+        <p>貴社オフィスへの講師派遣、または当社研修ルームでの実施に対応いたします。</p>
+      </div>
+      <div class="fmt-card reveal">
+        <div class="icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg></div>
+        <h3>オンライン研修</h3>
+        <p>Zoom等を用いた遠隔研修。録画によるアーカイブ視聴にも対応いたしております。</p>
+      </div>
+      <div class="fmt-card reveal">
+        <div class="icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg></div>
+        <h3>社内講師育成</h3>
+        <p>「Train the Trainer」プログラムにて、貴社内に AI 推進人材を育成いたします。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-cta">
+    <div class="container">
+      <div><h3>まずは無料相談から、はじめませんか。</h3><p>貴社の業務内容をヒアリングし、最適なAI導入プランをご提案いたします。</p></div>
+      <div class="btns"><a href="contact.html" class="btn btn-primary">無料相談を予約する<span>→</span></a><a href="contact.html" class="btn btn-outline">資料を請求する</a></div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="footer-main">
+      <div><a href="index.html" class="brand"><div class="brand-mark">天</div><div class="brand-text"><span class="ja">株式会社てんかい</span><span class="en">TENKAI Inc.</span></div></a><p class="desc">企業のAI導入を、ツール選定から運用・研修まで一貫してサポート。<br>中小企業の業務効率化を、確かな実装力で支えます。</p></div>
+      <div class="footer-col"><h4>SERVICES</h4><ul><li><a href="services.html">サービス内容</a></li><li><a href="flow.html">導入の流れ</a></li><li><a href="cases.html">導入事例</a></li><li><a href="training.html">AI研修</a></li></ul></div>
+      <div class="footer-col"><h4>COMPANY</h4><ul><li><a href="company.html">会社概要</a></li><li><a href="faq.html">よくあるご質問</a></li><li><a href="contact.html">お問い合わせ</a></li></ul></div>
+      <div class="footer-col"><h4>CONTACT</h4><ul><li>03-0000-0000</li><li>受付：平日 9:00 - 18:00</li><li>info@tenkai.example.co.jp</li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 TENKAI Inc. All Rights Reserved.</span><span>Privacy Policy ／ 特定商取引法に基づく表記</span></div>
+  </div>
+</footer>
+<script src="assets/common.js"></script>
+</body>
+</html>

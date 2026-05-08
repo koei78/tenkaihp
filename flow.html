@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>導入の流れ｜株式会社てんかい</title>
+<meta name="description" content="AI導入の6ステップ。ヒアリングから運用支援、社員研修まで、丁寧に伴走いたします。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/common.css">
+<style>
+.timeline-section{ background: #fff; padding: 120px 0; }
+.timeline {
+  max-width: 980px;
+  margin: 0 auto;
+  position: relative;
+}
+.timeline::before {
+  content:""; position: absolute;
+  left: 80px; top: 0; bottom: 0;
+  width: 2px; background: var(--gray-200);
+}
+.tl-item{
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 48px;
+  padding: 0 0 80px;
+  position: relative;
+}
+.tl-item:last-child{ padding-bottom: 0; }
+.tl-step {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+.tl-step .circle {
+  width: 160px; height: 160px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border: 8px solid #fff;
+  box-shadow: 0 0 0 2px var(--navy);
+}
+.tl-step .circle .label{ font-size: 11px; letter-spacing: .25em; color: var(--blue-2); font-weight: 700; }
+.tl-step .circle .num{ font-size: 56px; font-family: "Noto Serif JP", serif; font-weight: 700; line-height:1; margin-top: 4px; }
+.tl-body {
+  background: var(--gray-50);
+  padding: 40px 48px;
+  position: relative;
+}
+.tl-body::before{
+  content:""; position: absolute;
+  left: -16px; top: 64px;
+  border: 8px solid transparent;
+  border-right-color: var(--gray-50);
+}
+.tl-body h3{
+  font-size: 28px;
+  color: var(--navy);
+  margin: 0 0 8px;
+  letter-spacing: .04em;
+}
+.tl-body .meta{
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: .2em;
+  color: var(--blue);
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+.tl-body p{
+  color: var(--gray-700);
+  line-height: 2;
+  margin: 0 0 20px;
+  font-size: 15px;
+}
+.tl-deliv {
+  background: #fff;
+  border-left: 3px solid var(--blue);
+  padding: 16px 20px;
+  font-size: 13px;
+  color: var(--gray-700);
+}
+.tl-deliv strong{
+  display: block;
+  font-size: 11px;
+  letter-spacing: .2em;
+  color: var(--blue);
+  margin-bottom: 8px;
+}
+
+.term-section{ background: var(--gray-50); padding: 100px 0; }
+.term-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+.term-card{
+  background: #fff;
+  padding: 40px 36px;
+  text-align: center;
+  border-top: 3px solid var(--blue);
+}
+.term-card .icon{
+  width: 64px; height: 64px;
+  margin: 0 auto 24px;
+  background: var(--blue-soft); color: var(--blue);
+  display: grid; place-items: center;
+}
+.term-card h3{
+  font-size: 18px; color: var(--navy); margin: 0 0 12px;
+}
+.term-card p{
+  font-size: 14px; color: var(--gray-500); margin: 0; line-height: 1.9;
+}
+
+@media (max-width: 960px){
+  .timeline::before { left: 40px; }
+  .tl-item { grid-template-columns: 1fr; gap: 24px; padding-bottom: 48px;}
+  .tl-step .circle{ width: 96px; height: 96px; margin: 0; }
+  .tl-step .circle .num{ font-size: 32px; }
+  .tl-body{ padding: 28px 24px; }
+  .tl-body::before{ display: none; }
+  .term-grid{ grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a href="index.html" class="brand">
+      <div class="brand-mark">天</div>
+      <div class="brand-text"><span class="ja">株式会社てんかい</span><span class="en">TENKAI Inc.</span></div>
+    </a>
+    <nav class="nav">
+      <a href="index.html">トップ</a>
+      <a href="services.html">サービス</a>
+      <a href="flow.html" class="active">導入の流れ</a>
+      <a href="cases.html">導入事例</a>
+      <a href="training.html">AI研修</a>
+      <a href="faq.html">FAQ</a>
+      <a href="company.html">会社概要</a>
+      <a href="contact.html" class="nav-cta">無料相談</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">HOME</a><span>／</span>導入の流れ</div>
+    <h1>導入の流れ</h1>
+    <span class="en">PROCESS</span>
+  </div>
+</section>
+
+<section class="timeline-section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">6 STEPS</span>
+      <h2 class="section-title">お問い合わせから運用定着まで</h2>
+      <p class="section-sub">
+        最短2週間〜2ヶ月で、AI活用の第一歩を踏み出せる体制をご用意いたしております。
+      </p>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-step"><div class="circle"><span class="label">STEP</span><span class="num">01</span></div></div>
+        <div class="tl-body">
+          <span class="meta">期間目安：1〜2週間</span>
+          <h3>ヒアリング</h3>
+          <p>貴社の事業内容、業務フロー、現状の課題、AI導入への期待値について、経営層から現場担当者様まで、丁寧にお話を伺います。リモート・対面どちらにも対応いたします。</p>
+          <div class="tl-deliv"><strong>OUTPUT</strong>ヒアリングサマリー資料／現状業務マップ</div>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-step"><div class="circle"><span class="label">STEP</span><span class="num">02</span></div></div>
+        <div class="tl-body">
+          <span class="meta">期間目安：2〜3週間</span>
+          <h3>課題分析</h3>
+          <p>業務フローを可視化し、AI活用が高い効果を発揮する領域を特定いたします。費用対効果・実装難易度・社内インパクトの3軸で優先順位を明確化いたします。</p>
+          <div class="tl-deliv"><strong>OUTPUT</strong>業務フロー図／優先順位付き課題リスト／ROI試算</div>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-step"><div class="circle"><span class="label">STEP</span><span class="num">03</span></div></div>
+        <div class="tl-body">
+          <span class="meta">期間目安：1〜2週間</span>
+          <h3>AI選定</h3>
+          <p>分析結果をもとに、最適なAIツール・構成をご提案いたします。複数案を比較できる形で提示し、貴社の意思決定をサポートいたします。セキュリティ要件も合わせて検証いたします。</p>
+          <div class="tl-deliv"><strong>OUTPUT</strong>ツール比較レポート／推奨構成図／概算見積書</div>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-step"><div class="circle"><span class="label">STEP</span><span class="num">04</span></div></div>
+        <div class="tl-body">
+          <span class="meta">期間目安：2〜6週間</span>
+          <h3>導入</h3>
+          <p>選定したツールを、貴社業務に合わせて構築・カスタマイズいたします。プロンプト設計、API連携、テスト運用まで、一貫して対応いたします。段階的なリリースで、現場混乱を最小化いたします。</p>
+          <div class="tl-deliv"><strong>OUTPUT</strong>カスタマイズ済AI環境／業務マニュアル／テスト結果報告書</div>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-step"><div class="circle"><span class="label">STEP</span><span class="num">05</span></div></div>
+        <div class="tl-body">
+          <span class="meta">期間目安：継続</span>
+          <h3>運用支援</h3>
+          <p>導入後の定着までを継続的にフォローいたします。月次定例にて利用状況を可視化し、改善提案・追加施策をご提示いたします。「使われないAI」にしない仕組みを整えます。</p>
+          <div class="tl-deliv"><strong>OUTPUT</strong>月次利用レポート／改善提案書／随時のQA対応</div>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-step"><div class="circle"><span class="label">STEP</span><span class="num">06</span></div></div>
+        <div class="tl-body">
+          <span class="meta">期間目安：適宜</span>
+          <h3>社員研修</h3>
+          <p>現場社員がAIを使いこなせる状態へ。階層別・職種別の研修で組織全体の底上げを実現いたします。希望に応じて社内講師育成にも対応いたします。</p>
+          <div class="tl-deliv"><strong>OUTPUT</strong>研修テキスト／実践演習教材／社内講師認定</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="term-section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">SUPPORT POLICY</span>
+      <h2 class="section-title">てんかい流、3つの支援姿勢</h2>
+    </div>
+    <div class="term-grid">
+      <div class="term-card reveal">
+        <div class="icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>「使える状態」まで責任</h3>
+        <p>納品して終わり、ではありません。現場で実際にAIが活用される状態まで、責任を持って伴走いたします。</p>
+      </div>
+      <div class="term-card reveal">
+        <div class="icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg></div>
+        <h3>「業務」起点で考える</h3>
+        <p>ツール起点ではなく業務起点。貴社の業務フロー・組織文化を理解した上で、最適解をご提案いたします。</p>
+      </div>
+      <div class="term-card reveal">
+        <div class="icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M3 21c0-5 4-8 9-8s9 3 9 8"/></svg></div>
+        <h3>「人」を中心に据える</h3>
+        <p>AIに人を合わせるのではなく、人にAIを合わせる。研修・対話を通じて、社員の納得感を醸成いたします。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-cta">
+    <div class="container">
+      <div><h3>まずは無料相談から、はじめませんか。</h3><p>貴社の業務内容をヒアリングし、最適なAI導入プランをご提案いたします。</p></div>
+      <div class="btns"><a href="contact.html" class="btn btn-primary">無料相談を予約する<span>→</span></a><a href="contact.html" class="btn btn-outline">資料を請求する</a></div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="footer-main">
+      <div>
+        <a href="index.html" class="brand"><div class="brand-mark">天</div><div class="brand-text"><span class="ja">株式会社てんかい</span><span class="en">TENKAI Inc.</span></div></a>
+        <p class="desc">企業のAI導入を、ツール選定から運用・研修まで一貫してサポート。<br>中小企業の業務効率化を、確かな実装力で支えます。</p>
+      </div>
+      <div class="footer-col"><h4>SERVICES</h4><ul><li><a href="services.html">サービス内容</a></li><li><a href="flow.html">導入の流れ</a></li><li><a href="cases.html">導入事例</a></li><li><a href="training.html">AI研修</a></li></ul></div>
+      <div class="footer-col"><h4>COMPANY</h4><ul><li><a href="company.html">会社概要</a></li><li><a href="faq.html">よくあるご質問</a></li><li><a href="contact.html">お問い合わせ</a></li></ul></div>
+      <div class="footer-col"><h4>CONTACT</h4><ul><li>03-0000-0000</li><li>受付：平日 9:00 - 18:00</li><li>info@tenkai.example.co.jp</li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 TENKAI Inc. All Rights Reserved.</span><span>Privacy Policy ／ 特定商取引法に基づく表記</span></div>
+  </div>
+</footer>
+<script src="assets/common.js"></script>
+</body>
+</html>

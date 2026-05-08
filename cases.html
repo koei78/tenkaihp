@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>導入事例｜株式会社てんかい</title>
+<meta name="description" content="営業会社、人材会社、飲食店、建設業、事務作業など、業種を問わず多くの企業様にご活用いただいております。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/common.css">
+<style>
+.case-filter {
+  background: var(--gray-50);
+  padding: 32px 0;
+  border-bottom: 1px solid var(--gray-200);
+}
+.case-filter .container{
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.case-filter .lbl{
+  font-size: 12px; letter-spacing: .25em; color: var(--gray-500); font-weight: 700;
+}
+.case-filter button{
+  background: #fff; border: 1px solid var(--gray-200);
+  padding: 10px 20px; font-size: 13px; color: var(--gray-700);
+  cursor: pointer; transition: all .2s; font-weight: 500;
+  font-family: inherit;
+}
+.case-filter button:hover, .case-filter button.active{
+  background: var(--navy); color: #fff; border-color: var(--navy);
+}
+
+.case-list-section{ padding: 100px 0; background: #fff; }
+.case-list{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+}
+.case-detail-card{
+  background: #fff;
+  border: 1px solid var(--gray-200);
+  overflow: hidden;
+  transition: all .25s;
+}
+.case-detail-card:hover{ box-shadow: var(--shadow-md); border-color: transparent; transform: translateY(-4px); }
+.cdc-img{
+  aspect-ratio: 16/9;
+  background-size: cover; background-position: center;
+  position: relative;
+}
+.cdc-img::after{
+  content:""; position:absolute; inset:0;
+  background: linear-gradient(180deg, transparent 40%, rgba(10,31,68,.7));
+}
+.cdc-tag{
+  position: absolute; left: 24px; top: 24px;
+  background: var(--blue); color: #fff;
+  font-size: 11px; padding: 6px 14px; letter-spacing: .15em; font-weight: 700;
+  z-index: 1;
+}
+.cdc-body{ padding: 32px 32px 36px; }
+.cdc-body h3{
+  font-size: 22px; color: var(--navy); margin: 0 0 16px;
+  letter-spacing: .04em; line-height: 1.5;
+}
+.cdc-summary{
+  font-size: 14px; color: var(--gray-700); line-height: 1.9; margin: 0 0 24px;
+}
+.cdc-stats{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--gray-50);
+  padding: 20px;
+  margin-bottom: 24px;
+}
+.cdc-stat{ text-align: center; padding: 0 12px; border-right: 1px solid var(--gray-200); }
+.cdc-stat:last-child{ border-right: none; }
+.cdc-stat .lbl{ font-size: 10px; letter-spacing: .15em; color: var(--gray-500); }
+.cdc-stat .val{ font-size: 22px; font-weight: 700; color: var(--blue); margin-top: 6px; font-family: "Noto Serif JP", serif; }
+.cdc-stat .val small{ font-size: 12px; }
+.cdc-meta{
+  display: flex; gap: 16px; font-size: 12px; color: var(--gray-500);
+  padding-top: 16px; border-top: 1px solid var(--gray-200);
+}
+.cdc-meta span{ display: flex; align-items: center; gap: 6px; }
+
+@media (max-width: 960px){
+  .case-list{ grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a href="index.html" class="brand"><div class="brand-mark">天</div><div class="brand-text"><span class="ja">株式会社てんかい</span><span class="en">TENKAI Inc.</span></div></a>
+    <nav class="nav">
+      <a href="index.html">トップ</a><a href="services.html">サービス</a>
+      <a href="flow.html">導入の流れ</a><a href="cases.html" class="active">導入事例</a>
+      <a href="training.html">AI研修</a><a href="faq.html">FAQ</a>
+      <a href="company.html">会社概要</a><a href="contact.html" class="nav-cta">無料相談</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">HOME</a><span>／</span>導入事例</div>
+    <h1>導入事例</h1>
+    <span class="en">CASE STUDIES</span>
+  </div>
+</section>
+
+<div class="case-filter">
+  <div class="container">
+    <span class="lbl">FILTER BY INDUSTRY</span>
+    <button class="active">すべて</button>
+    <button>営業</button>
+    <button>人材</button>
+    <button>飲食</button>
+    <button>建設</button>
+    <button>事務</button>
+    <button>製造</button>
+  </div>
+</div>
+
+<section class="case-list-section">
+  <div class="container">
+    <div class="case-list">
+
+      <div class="case-detail-card reveal">
+        <div class="cdc-img" style="background-image:url('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=1200&auto=format&fit=crop&q=80')">
+          <span class="cdc-tag">営業</span>
+        </div>
+        <div class="cdc-body">
+          <h3>メール返信業務の自動化により、対応スピードが3倍に。</h3>
+          <p class="cdc-summary">日々100通以上の問い合わせメールに、夜間・休日も即時対応できる体制を構築。営業担当者の本来業務への集中を実現いたしました。</p>
+          <div class="cdc-stats">
+            <div class="cdc-stat"><div class="lbl">対応速度</div><div class="val">3<small>倍</small></div></div>
+            <div class="cdc-stat"><div class="lbl">月間削減</div><div class="val">120<small>h</small></div></div>
+            <div class="cdc-stat"><div class="lbl">期間</div><div class="val">6<small>週</small></div></div>
+          </div>
+          <div class="cdc-meta"><span>業種：営業会社</span><span>規模：80名</span></div>
+        </div>
+      </div>
+
+      <div class="case-detail-card reveal">
+        <div class="cdc-img" style="background-image:url('https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1200&auto=format&fit=crop&q=80')">
+          <span class="cdc-tag">人材</span>
+        </div>
+        <div class="cdc-body">
+          <h3>応募対応の効率化で、採用までのリードタイムを半減。</h3>
+          <p class="cdc-summary">応募者のスクリーニング・一次面談調整をAIが自動化。採用担当者は最終判断と候補者対応に集中できる環境を整えました。</p>
+          <div class="cdc-stats">
+            <div class="cdc-stat"><div class="lbl">工数削減</div><div class="val">50<small>%</small></div></div>
+            <div class="cdc-stat"><div class="lbl">リードタイム</div><div class="val">▲45<small>%</small></div></div>
+            <div class="cdc-stat"><div class="lbl">期間</div><div class="val">8<small>週</small></div></div>
+          </div>
+          <div class="cdc-meta"><span>業種：人材会社</span><span>規模：150名</span></div>
+        </div>
+      </div>
+
+      <div class="case-detail-card reveal">
+        <div class="cdc-img" style="background-image:url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&auto=format&fit=crop&q=80')">
+          <span class="cdc-tag">飲食</span>
+        </div>
+        <div class="cdc-body">
+          <h3>予約対応の自動化で、店舗スタッフの負担を大幅軽減。</h3>
+          <p class="cdc-summary">電話・LINE・Webの予約をAIが一元処理。多言語対応も実装し、インバウンド予約率の大幅向上を実現いたしました。</p>
+          <div class="cdc-stats">
+            <div class="cdc-stat"><div class="lbl">予約率</div><div class="val">1.4<small>倍</small></div></div>
+            <div class="cdc-stat"><div class="lbl">対応時間</div><div class="val">▲65<small>%</small></div></div>
+            <div class="cdc-stat"><div class="lbl">期間</div><div class="val">4<small>週</small></div></div>
+          </div>
+          <div class="cdc-meta"><span>業種：飲食店（12拠点）</span><span>規模：200名</span></div>
+        </div>
+      </div>
+
+      <div class="case-detail-card reveal">
+        <div class="cdc-img" style="background-image:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&auto=format&fit=crop&q=80')">
+          <span class="cdc-tag">建設</span>
+        </div>
+        <div class="cdc-body">
+          <h3>現場報告書のAI自動生成で、月40時間の業務を圧縮。</h3>
+          <p class="cdc-summary">写真・音声メモから報告書を自動生成。現場監督の事務作業時間を削減し、現場品質向上に時間を回せる体制へ。</p>
+          <div class="cdc-stats">
+            <div class="cdc-stat"><div class="lbl">作業削減</div><div class="val">40<small>h/月</small></div></div>
+            <div class="cdc-stat"><div class="lbl">品質</div><div class="val">標準化</div></div>
+            <div class="cdc-stat"><div class="lbl">期間</div><div class="val">10<small>週</small></div></div>
+          </div>
+          <div class="cdc-meta"><span>業種：建設会社</span><span>規模：60名</span></div>
+        </div>
+      </div>
+
+      <div class="case-detail-card reveal">
+        <div class="cdc-img" style="background-image:url('https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=1200&auto=format&fit=crop&q=80')">
+          <span class="cdc-tag">事務</span>
+        </div>
+        <div class="cdc-body">
+          <h3>請求書処理の自動化で、経理部門の残業をゼロへ。</h3>
+          <p class="cdc-summary">月次の請求書発行・送付・消込までをAIが処理。経理担当者は分析・経営支援業務に時間を投下できるようになりました。</p>
+          <div class="cdc-stats">
+            <div class="cdc-stat"><div class="lbl">残業</div><div class="val">▲90<small>%</small></div></div>
+            <div class="cdc-stat"><div class="lbl">処理速度</div><div class="val">5<small>倍</small></div></div>
+            <div class="cdc-stat"><div class="lbl">期間</div><div class="val">5<small>週</small></div></div>
+          </div>
+          <div class="cdc-meta"><span>業種：商社</span><span>規模：120名</span></div>
+        </div>
+      </div>
+
+      <div class="case-detail-card reveal">
+        <div class="cdc-img" style="background-image:url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1200&auto=format&fit=crop&q=80')">
+          <span class="cdc-tag">製造</span>
+        </div>
+        <div class="cdc-body">
+          <h3>社内ナレッジ検索AIで、新人教育期間を半減。</h3>
+          <p class="cdc-summary">膨大な技術文書・過去案件をAIが横断検索。新人エンジニアが即戦力化するまでの期間を、半分以下に短縮いたしました。</p>
+          <div class="cdc-stats">
+            <div class="cdc-stat"><div class="lbl">教育期間</div><div class="val">▲50<small>%</small></div></div>
+            <div class="cdc-stat"><div class="lbl">検索時間</div><div class="val">▲80<small>%</small></div></div>
+            <div class="cdc-stat"><div class="lbl">期間</div><div class="val">12<small>週</small></div></div>
+          </div>
+          <div class="cdc-meta"><span>業種：製造業</span><span>規模：350名</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-cta">
+    <div class="container">
+      <div><h3>まずは無料相談から、はじめませんか。</h3><p>貴社の業務内容をヒアリングし、最適なAI導入プランをご提案いたします。</p></div>
+      <div class="btns"><a href="contact.html" class="btn btn-primary">無料相談を予約する<span>→</span></a><a href="contact.html" class="btn btn-outline">資料を請求する</a></div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="footer-main">
+      <div><a href="index.html" class="brand"><div class="brand-mark">天</div><div class="brand-text"><span class="ja">株式会社てんかい</span><span class="en">TENKAI Inc.</span></div></a><p class="desc">企業のAI導入を、ツール選定から運用・研修まで一貫してサポート。<br>中小企業の業務効率化を、確かな実装力で支えます。</p></div>
+      <div class="footer-col"><h4>SERVICES</h4><ul><li><a href="services.html">サービス内容</a></li><li><a href="flow.html">導入の流れ</a></li><li><a href="cases.html">導入事例</a></li><li><a href="training.html">AI研修</a></li></ul></div>
+      <div class="footer-col"><h4>COMPANY</h4><ul><li><a href="company.html">会社概要</a></li><li><a href="faq.html">よくあるご質問</a></li><li><a href="contact.html">お問い合わせ</a></li></ul></div>
+      <div class="footer-col"><h4>CONTACT</h4><ul><li>03-0000-0000</li><li>受付：平日 9:00 - 18:00</li><li>info@tenkai.example.co.jp</li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 TENKAI Inc. All Rights Reserved.</span><span>Privacy Policy ／ 特定商取引法に基づく表記</span></div>
+  </div>
+</footer>
+<script src="assets/common.js"></script>
+</body>
+</html>

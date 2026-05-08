@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>株式会社てんかい｜AI社員導入支援サービス</title>
+<meta name="description" content="AI社員を企業へ導入し、業務効率化・AI活用を支援。導入から運用、社員研修まで一貫対応。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/common.css">
+<style>
+/* ===== Hero ===== */
+.hero {
+  position: relative;
+  margin-top: var(--header-h);
+  min-height: calc(100vh - var(--header-h));
+  display: flex;
+  align-items: center;
+  background: var(--navy);
+  color: #fff;
+  overflow: hidden;
+  padding: 80px 0;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1800&auto=format&fit=crop&q=80') center/cover;
+  opacity: .35;
+}
+.hero-bg::after{
+  content:""; position:absolute; inset:0;
+  background: linear-gradient(110deg, rgba(10,31,68,.92) 0%, rgba(10,31,68,.78) 50%, rgba(10,31,68,.55) 100%);
+}
+.hero-grid-lines{
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size: 80px 80px;
+  pointer-events: none;
+}
+.hero .container { position: relative; z-index: 2; }
+.hero-eyebrow{
+  display:inline-flex; align-items:center; gap:12px;
+  font-size:12px; letter-spacing:.3em; color: var(--blue-2);
+  font-weight:700; margin-bottom: 28px;
+}
+.hero-eyebrow::before{
+  content:""; width:32px; height:1px; background: var(--blue-2);
+}
+.hero h1{
+  font-size: 64px;
+  line-height: 1.4;
+  letter-spacing: .04em;
+  font-weight: 700;
+  margin: 0 0 32px;
+  max-width: 880px;
+}
+.hero h1 .accent{ color: var(--blue-2); }
+.hero h1 .small { font-size: 28px; display: block; margin-top: 12px; color: rgba(255,255,255,.85); font-weight:500; letter-spacing: .08em; }
+.hero p.lead{
+  font-size: 17px;
+  line-height: 2.1;
+  color: rgba(255,255,255,.85);
+  max-width: 600px;
+  margin: 0 0 48px;
+}
+.hero-actions{ display:flex; gap:16px; flex-wrap: wrap; }
+.hero .btn-outline{ background: transparent; color:#fff; border-color:#fff; }
+.hero .btn-outline:hover{ background:#fff; color: var(--navy); }
+
+.hero-stats{
+  position: absolute;
+  right: 32px;
+  bottom: 48px;
+  display: flex;
+  gap: 48px;
+  z-index: 2;
+}
+.hero-stat{ color:#fff; }
+.hero-stat .num{ font-size: 36px; font-weight: 700; color: var(--blue-2); letter-spacing: .04em; line-height:1; }
+.hero-stat .num small{ font-size: 16px; margin-left:4px; }
+.hero-stat .lbl{ font-size: 11px; letter-spacing: .2em; opacity:.7; margin-top: 8px; }
+
+.scroll-down{
+  position: absolute;
+  left: 50%;
+  bottom: 32px;
+  transform: translateX(-50%);
+  font-size: 10px;
+  letter-spacing: .3em;
+  color: rgba(255,255,255,.6);
+  z-index: 2;
+  writing-mode: vertical-rl;
+}
+.scroll-down::after{
+  content:""; display:block;
+  width:1px; height: 48px; background: rgba(255,255,255,.4);
+  margin: 12px auto 0;
+  animation: scrollLine 2s ease infinite;
+}
+@keyframes scrollLine{
+  0%{transform: scaleY(0); transform-origin: top;}
+  50%{transform: scaleY(1); transform-origin: top;}
+  51%{transform: scaleY(1); transform-origin: bottom;}
+  100%{transform: scaleY(0); transform-origin: bottom;}
+}
+
+/* ===== Intro / Concept ===== */
+.intro{ background: var(--gray-50); }
+.intro-grid{
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.intro-img{
+  aspect-ratio: 4/5;
+  background: url('https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=1200&auto=format&fit=crop&q=80') center/cover;
+  border-radius: 4px;
+  position: relative;
+  box-shadow: var(--shadow-lg);
+}
+.intro-img::before{
+  content:""; position: absolute;
+  inset: -16px -16px 16px 16px;
+  border: 1px solid var(--blue);
+  z-index: -1;
+}
+.intro h2{
+  font-size: 38px;
+  line-height: 1.6;
+  color: var(--navy);
+  margin: 0 0 32px;
+  letter-spacing: .04em;
+}
+.intro h2 mark{
+  background: linear-gradient(transparent 60%, rgba(30,95,199,.18) 60%);
+  color: inherit;
+  padding: 0 4px;
+}
+.intro p{
+  color: var(--gray-700);
+  line-height: 2.2;
+  margin: 0 0 16px;
+}
+
+/* ===== Problems ===== */
+.problems{ background: #fff; }
+.problem-grid{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  max-width: 980px;
+  margin: 0 auto;
+}
+.problem-card{
+  background: var(--gray-50);
+  border-left: 3px solid var(--gray-300);
+  padding: 24px 28px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  font-size: 15px;
+  color: var(--gray-700);
+  font-weight: 500;
+  transition: all .25s;
+}
+.problem-card:hover{
+  border-left-color: var(--blue);
+  background: #fff;
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+.problem-card .check{
+  width: 24px; height: 24px;
+  flex-shrink: 0;
+  border: 1.5px solid var(--gray-300);
+  display: grid; place-items: center;
+  margin-top: 4px;
+  color: var(--gray-300);
+}
+.problem-card:hover .check{ border-color: var(--blue); color: var(--blue); }
+
+.problems-arrow{
+  text-align: center;
+  margin: 64px 0 32px;
+  font-size: 12px;
+  letter-spacing: .3em;
+  color: var(--blue);
+  font-weight: 700;
+}
+.problems-arrow::before, .problems-arrow::after{
+  content:""; display:inline-block; width: 32px; height:1px; background: var(--blue);
+  vertical-align: middle; margin: 0 12px;
+}
+.solution-box{
+  background: var(--navy);
+  color: #fff;
+  padding: 56px 64px;
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+}
+.solution-box::before{
+  content:""; position:absolute; left:0; top:0; bottom:0; width: 4px; background: var(--blue);
+}
+.solution-box h3{
+  font-size: 24px;
+  margin: 0 0 20px;
+  letter-spacing: .08em;
+  line-height: 1.6;
+}
+.solution-box p{
+  margin: 0;
+  line-height: 2.2;
+  color: rgba(255,255,255,.9);
+  font-size: 15px;
+}
+
+/* ===== Services ===== */
+.services{ background: var(--gray-50); }
+.service-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.service-card{
+  background: #fff;
+  padding: 48px 36px;
+  border-top: 3px solid var(--blue);
+  transition: all .25s;
+  position: relative;
+}
+.service-card:hover{ transform: translateY(-6px); box-shadow: var(--shadow-md); }
+.service-card .num{
+  position: absolute;
+  right: 28px; top: 28px;
+  font-size: 11px;
+  letter-spacing: .25em;
+  color: var(--gray-300);
+  font-family: "Noto Serif JP", serif;
+}
+.service-card .icon{
+  width: 56px; height: 56px;
+  background: var(--blue-soft);
+  display: grid; place-items: center;
+  color: var(--blue);
+  margin-bottom: 28px;
+}
+.service-card h3{
+  font-size: 22px;
+  margin: 0 0 16px;
+  color: var(--navy);
+  letter-spacing: .04em;
+  line-height: 1.5;
+}
+.service-card p{
+  font-size: 14px;
+  line-height: 2;
+  color: var(--gray-500);
+  margin: 0 0 24px;
+}
+.service-card .more{
+  font-size: 12px;
+  letter-spacing: .15em;
+  color: var(--blue);
+  font-weight: 700;
+}
+.service-card .more::after{ content:" →"; }
+
+/* ===== Flow ===== */
+.flow{ background: #fff; }
+.flow-list{
+  max-width: 920px;
+  margin: 0 auto;
+  position: relative;
+}
+.flow-list::before{
+  content:""; position: absolute;
+  left: 56px; top: 56px; bottom: 56px;
+  width: 1px; background: var(--gray-200);
+}
+.flow-item{
+  display: grid;
+  grid-template-columns: 120px 1fr auto;
+  gap: 32px;
+  padding: 28px 0;
+  align-items: center;
+  position: relative;
+}
+.flow-item .step{
+  width: 112px; height: 112px;
+  background: #fff;
+  border: 1px solid var(--gray-200);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+.flow-item .step .label{ font-size: 10px; letter-spacing: .25em; color: var(--blue); font-weight: 700; }
+.flow-item .step .num{ font-size: 32px; font-weight: 700; color: var(--navy); font-family: "Noto Serif JP", serif; line-height:1; margin-top: 4px; }
+.flow-item .body h3{
+  font-size: 22px; color: var(--navy); margin: 0 0 8px; letter-spacing: .04em;
+}
+.flow-item .body p{
+  font-size: 14px; color: var(--gray-500); margin: 0; line-height: 1.9;
+}
+.flow-item .duration{
+  font-size: 11px;
+  letter-spacing: .15em;
+  color: var(--gray-500);
+  text-align: right;
+  border-left: 1px solid var(--gray-200);
+  padding-left: 24px;
+}
+.flow-item .duration strong{
+  display: block;
+  font-size: 18px;
+  color: var(--navy);
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+/* ===== Merits ===== */
+.merits{
+  background: var(--navy);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.merits::before{
+  content:""; position: absolute; inset:0;
+  background: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1800&auto=format&fit=crop&q=80') center/cover;
+  opacity: .08;
+}
+.merits .container{ position: relative; z-index: 1; }
+.merits .section-title{ color: #fff; }
+.merits .section-eyebrow{ color: var(--blue-2); }
+.merit-grid{
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1px;
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.1);
+}
+.merit-card{
+  background: var(--navy);
+  padding: 48px 24px;
+  text-align: center;
+  transition: background .25s;
+}
+.merit-card:hover{ background: var(--navy-2); }
+.merit-card .icon{
+  width: 56px; height: 56px;
+  margin: 0 auto 24px;
+  display: grid; place-items: center;
+  color: var(--blue-2);
+  border: 1px solid rgba(58,120,216,.3);
+  border-radius: 50%;
+}
+.merit-card .num{
+  font-size: 32px; font-weight: 700; color: #fff;
+  font-family: "Noto Serif JP", serif;
+  letter-spacing: .04em;
+  line-height: 1;
+}
+.merit-card .num small{ font-size: 14px; opacity: .7; margin-left: 2px; }
+.merit-card .lbl{
+  font-size: 14px; color: rgba(255,255,255,.85);
+  margin-top: 12px; letter-spacing: .04em;
+}
+
+/* ===== Cases ===== */
+.cases{ background: var(--gray-50); }
+.case-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.case-card{
+  background: #fff;
+  overflow: hidden;
+  transition: all .25s;
+}
+.case-card:hover{ transform: translateY(-6px); box-shadow: var(--shadow-md); }
+.case-img{
+  aspect-ratio: 16/10;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+.case-img::after{
+  content:""; position:absolute; inset:0;
+  background: linear-gradient(180deg, transparent 50%, rgba(10,31,68,.6));
+}
+.case-tag{
+  position:absolute; left:20px; top:20px;
+  background: rgba(255,255,255,.95); color: var(--navy);
+  padding: 6px 14px; font-size: 11px; font-weight: 700; letter-spacing: .15em;
+  z-index: 1;
+}
+.case-body{ padding: 28px 28px 32px; }
+.case-body h3{
+  font-size: 20px; color: var(--navy); margin: 0 0 16px; letter-spacing: .04em; line-height:1.5;
+}
+.case-meta{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--gray-200);
+}
+.case-meta div .lbl{ font-size: 10px; letter-spacing: .2em; color: var(--gray-500); }
+.case-meta div .val{ font-size: 18px; color: var(--blue); font-weight: 700; margin-top: 4px; }
+
+/* ===== News / FAQ snippet ===== */
+.snippet{ background: #fff; }
+.snippet-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+}
+.snippet h3{
+  font-size: 24px; color: var(--navy); margin: 0 0 32px;
+  padding-bottom: 16px; border-bottom: 2px solid var(--navy);
+  letter-spacing: .06em;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.snippet h3 .en{ font-size: 11px; letter-spacing: .25em; color: var(--blue); font-weight: 500; }
+.news-list { list-style: none; padding: 0; margin: 0; }
+.news-list li{
+  padding: 20px 0;
+  border-bottom: 1px solid var(--gray-200);
+  display: grid;
+  grid-template-columns: 100px 80px 1fr;
+  gap: 20px;
+  align-items: center;
+  font-size: 14px;
+}
+.news-list .date{ color: var(--gray-500); font-size: 13px; letter-spacing: .05em; }
+.news-list .cat{
+  background: var(--navy); color: #fff;
+  font-size: 10px; letter-spacing: .15em;
+  padding: 4px 10px; text-align: center;
+}
+.news-list .cat.pr{ background: var(--blue); }
+.news-list .ttl{ color: var(--gray-900); }
+
+.faq-list{ }
+.faq-item{
+  border-bottom: 1px solid var(--gray-200);
+  padding: 20px 0;
+}
+.faq-item .q{
+  display: flex; align-items: flex-start; gap: 16px;
+  font-weight: 700; color: var(--navy); font-size: 15px; line-height:1.7;
+}
+.faq-item .q::before{
+  content: "Q"; flex-shrink: 0;
+  width: 28px; height: 28px;
+  background: var(--navy); color: #fff;
+  display: grid; place-items: center;
+  font-family: "Noto Serif JP", serif;
+  font-size: 14px;
+}
+.faq-item .a{
+  display: flex; align-items: flex-start; gap: 16px;
+  color: var(--gray-700); font-size: 14px; line-height:1.9;
+  padding-left: 0; margin-top: 12px;
+}
+.faq-item .a::before{
+  content: "A"; flex-shrink: 0;
+  width: 28px; height: 28px;
+  background: var(--blue-soft); color: var(--blue);
+  display: grid; place-items: center;
+  font-family: "Noto Serif JP", serif;
+  font-size: 14px; font-weight: 700;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 960px) {
+  .hero h1 { font-size: 36px; }
+  .hero h1 .small{ font-size: 18px; }
+  .hero-stats{ display: none; }
+  .scroll-down { display: none; }
+  .intro-grid, .snippet-grid { grid-template-columns: 1fr; gap: 48px; }
+  .problem-grid, .service-grid, .case-grid { grid-template-columns: 1fr; }
+  .merit-grid{ grid-template-columns: repeat(2, 1fr); }
+  .flow-item{ grid-template-columns: 80px 1fr; gap: 20px; }
+  .flow-item .step{ width: 80px; height: 80px; }
+  .flow-item .duration{ display:none; }
+  .flow-list::before{ left: 40px; }
+  .solution-box{ padding: 32px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="site-header">
+  <div class="inner">
+    <a href="index.html" class="brand">
+      <div class="brand-mark">天</div>
+      <div class="brand-text">
+        <span class="ja">株式会社てんかい</span>
+        <span class="en">TENKAI Inc.</span>
+      </div>
+    </a>
+    <nav class="nav">
+      <a href="index.html" class="active">トップ</a>
+      <a href="services.html">サービス</a>
+      <a href="flow.html">導入の流れ</a>
+      <a href="cases.html">導入事例</a>
+      <a href="training.html">AI研修</a>
+      <a href="faq.html">FAQ</a>
+      <a href="company.html">会社概要</a>
+      <a href="contact.html" class="nav-cta">無料相談</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+
+  <div class="container">
+    <span class="hero-eyebrow">AI INTEGRATION FOR ENTERPRISE</span>
+    <h1>
+      AI社員を企業に導入し、<br>
+      <span class="accent">業務効率化</span>を支援する。
+      <span class="small">— ツール導入から運用・研修まで、一貫サポート。</span>
+    </h1>
+    <p class="lead">
+      AIツールの選定・構築から、業務への定着・運用支援・社員研修まで。<br>
+      私たちは「使えるAI」を、貴社の現場に届けます。
+    </p>
+    <div class="hero-actions">
+      <a href="contact.html" class="btn btn-primary">無料相談を予約する<span>→</span></a>
+      <a href="services.html" class="btn btn-outline">サービス内容を見る</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="num">120<small>社</small></div>
+      <div class="lbl">SUPPORT COMPANIES</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">98<small>%</small></div>
+      <div class="lbl">SATISFACTION</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">最短2<small>週</small></div>
+      <div class="lbl">DEPLOYMENT</div>
+    </div>
+  </div>
+
+  <div class="scroll-down">SCROLL</div>
+</section>
+
+<!-- ===== INTRO ===== -->
+<section class="intro">
+  <div class="container">
+    <div class="intro-grid">
+      <div class="intro-img reveal"></div>
+      <div class="reveal">
+        <span class="section-eyebrow" style="text-align:left;">CONCEPT</span>
+        <h2>
+          ツール導入で、<br>
+          終わらせない。<br>
+          <mark>「業務に定着させる」</mark>まで。
+        </h2>
+        <p>
+          多くの企業がAIに取り組みながらも、現場で活用されないまま頓挫しています。<br>
+          私たちは、ツールを納品して終わりではなく、貴社の業務フローに合わせて構築し、運用・研修まで責任を持って伴走いたします。
+        </p>
+        <p>
+          中小企業から大手企業まで、業務分析・最適なツール選定・カスタマイズ構築・社員研修——AI活用に必要な全工程を、ワンストップでご提供いたします。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROBLEMS ===== -->
+<section class="problems">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">YOUR CHALLENGES</span>
+      <h2 class="section-title">こんなお悩み、ありませんか。</h2>
+      <p class="section-sub">
+        多くの企業が、「AIを導入したいけれど、何から始めればいいかわからない」<br>
+        という共通の課題を抱えています。
+      </p>
+    </div>
+
+    <div class="problem-grid reveal">
+      <div class="problem-card"><span class="check">✓</span>メール対応に時間がかかっている</div>
+      <div class="problem-card"><span class="check">✓</span>同じ作業を毎日繰り返している</div>
+      <div class="problem-card"><span class="check">✓</span>人手不足で業務が回らない</div>
+      <div class="problem-card"><span class="check">✓</span>AIに興味はあるが、導入方法がわからない</div>
+      <div class="problem-card"><span class="check">✓</span>ChatGPTを使っているが業務に活かせていない</div>
+      <div class="problem-card"><span class="check">✓</span>社員ごとに業務品質がバラバラである</div>
+      <div class="problem-card"><span class="check">✓</span>マニュアル化されておらず属人化している</div>
+      <div class="problem-card"><span class="check">✓</span>営業・事務作業に時間を取られている</div>
+      <div class="problem-card"><span class="check">✓</span>AIを導入しても社内に定着しない</div>
+      <div class="problem-card"><span class="check">✓</span>ツールが多すぎて何を使えばいいかわからない</div>
+    </div>
+
+    <div class="problems-arrow reveal">SOLUTION</div>
+
+    <div class="solution-box reveal">
+      <h3>その課題、私たち「てんかい」が解決いたします。</h3>
+      <p>
+        当社では、企業ごとの業務内容を丁寧に分析し、最適なAIツールの選定・構築・運用までを一貫してサポートいたします。<br>
+        単なるツール導入ではなく、「実際に業務で使える状態」までお届けすることで、AI活用を着実に定着させます。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">OUR SERVICES</span>
+      <h2 class="section-title">サービス内容</h2>
+      <p class="section-sub">
+        AI導入の入口から定着まで、必要なすべてを6つのサービスでご提供いたします。
+      </p>
+    </div>
+
+    <div class="service-grid">
+      <div class="service-card reveal">
+        <span class="num">SERVICE 01</span>
+        <div class="icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>
+        </div>
+        <h3>AI導入支援</h3>
+        <p>業務全体を俯瞰し、AI活用の戦略立案から実装計画までをご支援。社内コンセンサスの形成までを丁寧にサポートいたします。</p>
+        <a href="services.html" class="more">詳しく見る</a>
+      </div>
+
+      <div class="service-card reveal">
+        <span class="num">SERVICE 02</span>
+        <div class="icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 4v16"/></svg>
+        </div>
+        <h3>業務自動化</h3>
+        <p>ルーティン業務・繰り返し作業を、AI×RPAで自動化。月間数百時間規模の業務削減を実現いたします。</p>
+        <a href="services.html" class="more">詳しく見る</a>
+      </div>
+
+      <div class="service-card reveal">
+        <span class="num">SERVICE 03</span>
+        <div class="icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+        </div>
+        <h3>AIツール選定</h3>
+        <p>ChatGPT、Claude、Gemini、Notion AI、各種SaaS——数百のツールから貴社最適の組み合わせをご提案いたします。</p>
+        <a href="services.html" class="more">詳しく見る</a>
+      </div>
+
+      <div class="service-card reveal">
+        <span class="num">SERVICE 04</span>
+        <div class="icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4"/></svg>
+        </div>
+        <h3>AI構築</h3>
+        <p>貴社業務に合わせたカスタムAIを開発・構築。プロンプト設計、APIインテグレーション、社内データ連携まで対応いたします。</p>
+        <a href="services.html" class="more">詳しく見る</a>
+      </div>
+
+      <div class="service-card reveal">
+        <span class="num">SERVICE 05</span>
+        <div class="icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M3 21c0-5 4-8 9-8s9 3 9 8"/></svg>
+        </div>
+        <h3>AI研修</h3>
+        <p>経営層向けから現場社員向けまで、レベル別の研修プログラムをご用意。社内講師育成にも対応いたします。</p>
+        <a href="services.html" class="more">詳しく見る</a>
+      </div>
+
+      <div class="service-card reveal">
+        <span class="num">SERVICE 06</span>
+        <div class="icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+        </div>
+        <h3>運用サポート</h3>
+        <p>導入後も継続的に伴走。利用状況の可視化、改善提案、新ツール導入支援まで月次でフォローいたします。</p>
+        <a href="services.html" class="more">詳しく見る</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FLOW ===== -->
+<section class="flow">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">PROCESS</span>
+      <h2 class="section-title">導入の流れ</h2>
+      <p class="section-sub">
+        ヒアリングから運用支援・社員研修まで、6つのステップで丁寧に伴走いたします。
+      </p>
+    </div>
+
+    <div class="flow-list">
+      <div class="flow-item reveal">
+        <div class="step"><span class="label">STEP</span><span class="num">01</span></div>
+        <div class="body">
+          <h3>ヒアリング</h3>
+          <p>貴社の事業・業務内容・現状の課題について、丁寧にお話を伺います。経営層・現場、双方の視点を重視いたします。</p>
+        </div>
+        <div class="duration">期間目安<strong>1〜2週間</strong></div>
+      </div>
+      <div class="flow-item reveal">
+        <div class="step"><span class="label">STEP</span><span class="num">02</span></div>
+        <div class="body">
+          <h3>課題分析</h3>
+          <p>業務フローを可視化し、AI活用が効果を発揮する領域を特定。優先順位を明確化いたします。</p>
+        </div>
+        <div class="duration">期間目安<strong>2〜3週間</strong></div>
+      </div>
+      <div class="flow-item reveal">
+        <div class="step"><span class="label">STEP</span><span class="num">03</span></div>
+        <div class="body">
+          <h3>AI選定</h3>
+          <p>分析結果をもとに、最適なAIツール・構成をご提案。費用対効果を明示いたします。</p>
+        </div>
+        <div class="duration">期間目安<strong>1〜2週間</strong></div>
+      </div>
+      <div class="flow-item reveal">
+        <div class="step"><span class="label">STEP</span><span class="num">04</span></div>
+        <div class="body">
+          <h3>導入</h3>
+          <p>選定したツールを、貴社業務に合わせて構築・カスタマイズ。テスト運用まで完遂いたします。</p>
+        </div>
+        <div class="duration">期間目安<strong>2〜6週間</strong></div>
+      </div>
+      <div class="flow-item reveal">
+        <div class="step"><span class="label">STEP</span><span class="num">05</span></div>
+        <div class="body">
+          <h3>運用支援</h3>
+          <p>導入後の定着までを継続フォロー。月次レポート・改善提案で効果最大化を支援いたします。</p>
+        </div>
+        <div class="duration">期間目安<strong>継続</strong></div>
+      </div>
+      <div class="flow-item reveal">
+        <div class="step"><span class="label">STEP</span><span class="num">06</span></div>
+        <div class="body">
+          <h3>社員研修</h3>
+          <p>現場社員がAIを使いこなせる状態へ。階層別・職種別の研修で組織全体の底上げを実現いたします。</p>
+        </div>
+        <div class="duration">期間目安<strong>適宜</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MERITS ===== -->
+<section class="merits">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">BENEFITS</span>
+      <h2 class="section-title">導入によって得られる効果</h2>
+      <p class="section-sub" style="color: rgba(255,255,255,.75);">
+        AI導入の効果は、業務時間の削減だけにとどまりません。<br>
+        企業の競争力そのものを引き上げます。
+      </p>
+    </div>
+
+    <div class="merit-grid reveal">
+      <div class="merit-card">
+        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <div class="num">最大70<small>%</small></div>
+        <div class="lbl">作業時間削減</div>
+      </div>
+      <div class="merit-card">
+        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+        <div class="num">平均35<small>%</small></div>
+        <div class="lbl">人件費削減</div>
+      </div>
+      <div class="merit-card">
+        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+        <div class="num">+25<small>%</small></div>
+        <div class="lbl">売上向上</div>
+      </div>
+      <div class="merit-card">
+        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg></div>
+        <div class="num">最大10<small>倍</small></div>
+        <div class="lbl">対応速度向上</div>
+      </div>
+      <div class="merit-card">
+        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <div class="num">業務品質<small>↑</small></div>
+        <div class="lbl">業務効率化・標準化</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CASES ===== -->
+<section class="cases">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">CASE STUDIES</span>
+      <h2 class="section-title">導入事例</h2>
+      <p class="section-sub">
+        業種・規模を問わず、多くの企業様にご活用いただいております。
+      </p>
+    </div>
+
+    <div class="case-grid">
+      <a href="cases.html" class="case-card reveal">
+        <div class="case-img" style="background-image:url('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=900&auto=format&fit=crop&q=80')">
+          <span class="case-tag">SALES / 営業会社</span>
+        </div>
+        <div class="case-body">
+          <h3>メール返信業務の自動化により、対応スピードが3倍に。</h3>
+          <div class="case-meta">
+            <div><div class="lbl">SCALE</div><div class="val">従業員 80名</div></div>
+            <div><div class="lbl">RESULT</div><div class="val">月間120h削減</div></div>
+          </div>
+        </div>
+      </a>
+
+      <a href="cases.html" class="case-card reveal">
+        <div class="case-img" style="background-image:url('https://images.unsplash.com/photo-1521791136064-7986c2920216?w=900&auto=format&fit=crop&q=80')">
+          <span class="case-tag">HR / 人材会社</span>
+        </div>
+        <div class="case-body">
+          <h3>応募対応の効率化で、採用までのリードタイムを半減。</h3>
+          <div class="case-meta">
+            <div><div class="lbl">SCALE</div><div class="val">従業員 150名</div></div>
+            <div><div class="lbl">RESULT</div><div class="val">対応工数50%減</div></div>
+          </div>
+        </div>
+      </a>
+
+      <a href="cases.html" class="case-card reveal">
+        <div class="case-img" style="background-image:url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900&auto=format&fit=crop&q=80')">
+          <span class="case-tag">F&B / 飲食店</span>
+        </div>
+        <div class="case-body">
+          <h3>予約対応の自動化で、店舗スタッフの負担を大幅軽減。</h3>
+          <div class="case-meta">
+            <div><div class="lbl">SCALE</div><div class="val">店舗 12拠点</div></div>
+            <div><div class="lbl">RESULT</div><div class="val">予約率1.4倍</div></div>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div style="text-align:center; margin-top: 56px;" class="reveal">
+      <a href="cases.html" class="btn btn-outline">事例一覧を見る<span>→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NEWS / FAQ ===== -->
+<section class="snippet">
+  <div class="container">
+    <div class="snippet-grid">
+      <div class="reveal">
+        <h3>NEWS<span class="en">最新のお知らせ</span></h3>
+        <ul class="news-list">
+          <li>
+            <span class="date">2026.04.15</span>
+            <span class="cat pr">PR</span>
+            <span class="ttl">建設業界向けAI導入パッケージの提供を開始いたしました</span>
+          </li>
+          <li>
+            <span class="date">2026.03.28</span>
+            <span class="cat">NEWS</span>
+            <span class="ttl">第3回「中小企業のためのAI活用セミナー」開催のお知らせ</span>
+          </li>
+          <li>
+            <span class="date">2026.03.10</span>
+            <span class="cat">NEWS</span>
+            <span class="ttl">導入支援企業数が100社を突破いたしました</span>
+          </li>
+          <li>
+            <span class="date">2026.02.20</span>
+            <span class="cat pr">PR</span>
+            <span class="ttl">月額制AI運用サポートプラン「TENKAI Care」リリース</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="reveal">
+        <h3>FAQ<span class="en">よくあるご質問</span></h3>
+        <div class="faq-list">
+          <div class="faq-item">
+            <div class="q">AIに詳しくなくても大丈夫ですか？</div>
+            <div class="a">はい、ご安心ください。専門知識がない経営者・担当者様にも分かりやすくご説明し、ゼロからの導入をサポートいたします。</div>
+          </div>
+          <div class="faq-item">
+            <div class="q">小さい会社でも導入できますか？</div>
+            <div class="a">従業員数名の企業様から大手企業様まで、規模を問わず対応可能でございます。スモールスタートのご提案も承ります。</div>
+          </div>
+          <div class="faq-item">
+            <div class="q">導入までどれくらいかかりますか？</div>
+            <div class="a">業務範囲にもよりますが、最短2週間〜2ヶ月程度が目安となっております。まずは無料相談にてご相談ください。</div>
+          </div>
+        </div>
+        <div style="margin-top: 32px;">
+          <a href="faq.html" class="btn btn-outline">FAQ一覧を見る<span>→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+  <div class="footer-cta">
+    <div class="container">
+      <div>
+        <h3>まずは無料相談から、はじめませんか。</h3>
+        <p>貴社の業務内容をヒアリングし、最適なAI導入プランをご提案いたします。</p>
+      </div>
+      <div class="btns">
+        <a href="contact.html" class="btn btn-primary">無料相談を予約する<span>→</span></a>
+        <a href="contact.html" class="btn btn-outline">資料を請求する</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="footer-main">
+      <div>
+        <a href="index.html" class="brand">
+          <div class="brand-mark">天</div>
+          <div class="brand-text">
+            <span class="ja">株式会社てんかい</span>
+            <span class="en">TENKAI Inc.</span>
+          </div>
+        </a>
+        <p class="desc">
+          企業のAI導入を、ツール選定から運用・研修まで一貫してサポート。<br>
+          中小企業の業務効率化を、確かな実装力で支えます。
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>SERVICES</h4>
+        <ul>
+          <li><a href="services.html">サービス内容</a></li>
+          <li><a href="flow.html">導入の流れ</a></li>
+          <li><a href="cases.html">導入事例</a></li>
+          <li><a href="training.html">AI研修</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>COMPANY</h4>
+        <ul>
+          <li><a href="company.html">会社概要</a></li>
+          <li><a href="faq.html">よくあるご質問</a></li>
+          <li><a href="contact.html">お問い合わせ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>CONTACT</h4>
+        <ul>
+          <li>03-0000-0000</li>
+          <li>受付：平日 9:00 - 18:00</li>
+          <li>info@tenkai.example.co.jp</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 TENKAI Inc. All Rights Reserved.</span>
+      <span>Privacy Policy ／ 特定商取引法に基づく表記</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/common.js"></script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>お問い合わせ｜株式会社てんかい</title>
+<meta name="description" content="AI導入のご相談・無料相談のお申し込みはこちらから。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/common.css">
+<style>
+.contact-section{ padding: 100px 0; background: #fff; }
+.contact-grid{
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 64px;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+.contact-side h2{
+  font-size: 26px; color: var(--navy);
+  margin: 0 0 24px; letter-spacing: .04em; line-height: 1.5;
+}
+.contact-side p{
+  font-size: 14px; color: var(--gray-700); line-height: 2; margin: 0 0 32px;
+}
+.contact-info-card{
+  background: var(--navy); color: #fff; padding: 32px;
+}
+.contact-info-card h3{
+  font-size: 16px; margin: 0 0 24px; letter-spacing: .08em;
+  padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,.15);
+}
+.contact-info-card .phone{
+  font-family: "Noto Serif JP", serif; font-size: 32px; font-weight: 700;
+  color: var(--blue-2); letter-spacing: .04em; margin-bottom: 4px;
+}
+.contact-info-card .hours{ font-size: 12px; color: rgba(255,255,255,.7); margin-bottom: 24px; }
+.contact-info-card .email{
+  font-size: 13px; color: rgba(255,255,255,.85);
+  word-break: break-all; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.15);
+}
+
+.contact-form{
+  background: var(--gray-50);
+  padding: 56px;
+}
+.form-step{
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 8px;
+  font-size: 11px; letter-spacing: .25em; color: var(--blue); font-weight: 700;
+}
+.form-step .num{
+  width: 24px; height: 24px; background: var(--blue); color: #fff;
+  display: grid; place-items: center; font-family: "Noto Serif JP", serif; font-size: 13px;
+}
+.form-head h3{
+  font-size: 24px; color: var(--navy); margin: 0 0 32px; letter-spacing: .04em;
+  padding-bottom: 16px; border-bottom: 2px solid var(--navy);
+}
+
+.field{ margin-bottom: 28px; }
+.field label{
+  display: flex; align-items: center; gap: 12px;
+  font-size: 13px; font-weight: 700; color: var(--navy);
+  margin-bottom: 10px; letter-spacing: .04em;
+}
+.field label .req{
+  background: var(--blue); color: #fff; font-size: 10px;
+  padding: 2px 8px; letter-spacing: .15em; font-weight: 700;
+}
+.field label .opt{
+  background: var(--gray-300); color: var(--gray-700); font-size: 10px;
+  padding: 2px 8px; letter-spacing: .15em; font-weight: 700;
+}
+.field input, .field select, .field textarea{
+  width: 100%; padding: 16px 18px;
+  border: 1px solid var(--gray-200); background: #fff;
+  font-size: 14px; font-family: inherit; color: var(--gray-900);
+  border-radius: 2px; transition: border-color .2s;
+}
+.field input:focus, .field select:focus, .field textarea:focus{
+  outline: none; border-color: var(--blue);
+}
+.field textarea{ resize: vertical; min-height: 140px; line-height: 1.8; }
+.field .help{ font-size: 12px; color: var(--gray-500); margin-top: 6px; }
+
+.field-row{ display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+.checkboxes{
+  background: #fff; padding: 24px 28px;
+  border: 1px solid var(--gray-200);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+}
+.checkbox{
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px; color: var(--gray-700); cursor: pointer;
+}
+.checkbox input{ width: 16px; height: 16px; padding: 0; accent-color: var(--blue); }
+
+.privacy{
+  background: #fff; padding: 24px;
+  border: 1px solid var(--gray-200);
+  font-size: 12px; color: var(--gray-500); line-height: 1.9;
+  max-height: 120px; overflow-y: auto;
+  margin-bottom: 16px;
+}
+.privacy-check{
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  font-size: 14px; color: var(--gray-700); cursor: pointer;
+  margin-bottom: 32px;
+}
+.privacy-check input{ width: 18px; height: 18px; accent-color: var(--blue); }
+
+.submit-area{ text-align: center; }
+.submit-area .btn{ padding: 22px 64px; font-size: 16px; }
+
+@media (max-width: 960px){
+  .contact-grid{ grid-template-columns: 1fr; gap: 32px; }
+  .contact-form{ padding: 32px 24px; }
+  .field-row, .checkboxes{ grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a href="index.html" class="brand"><div class="brand-mark">天</div><div class="brand-text"><span class="ja">株式会社てんかい</span><span class="en">TENKAI Inc.</span></div></a>
+    <nav class="nav">
+      <a href="index.html">トップ</a><a href="services.html">サービス</a>
+      <a href="flow.html">導入の流れ</a><a href="cases.html">導入事例</a>
+      <a href="training.html">AI研修</a><a href="faq.html">FAQ</a>
+      <a href="company.html">会社概要</a><a href="contact.html" class="nav-cta">無料相談</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">HOME</a><span>／</span>お問い合わせ</div>
+    <h1>お問い合わせ</h1>
+    <span class="en">CONTACT US</span>
+  </div>
+</section>
+
+<section class="contact-section">
+  <div class="container">
+    <div class="contact-grid">
+      <aside class="contact-side">
+        <h2>まずはお気軽に<br>ご相談くださいませ。</h2>
+        <p>無料相談・資料請求・導入のご相談など、AIに関するあらゆるお問い合わせを承ります。フォームまたはお電話にて、お気軽にご連絡ください。</p>
+
+        <div class="contact-info-card">
+          <h3>お電話でのご相談</h3>
+          <div class="phone">03-0000-0000</div>
+          <div class="hours">受付：平日 9:00 - 18:00（土日祝休）</div>
+          <div class="email">
+            <strong style="display:block; font-size:11px; letter-spacing:.2em; color:var(--blue-2); margin-bottom:6px;">EMAIL</strong>
+            info@tenkai.example.co.jp
+          </div>
+        </div>
+      </aside>
+
+      <div class="contact-form">
+        <div class="form-head">
+          <div class="form-step"><span class="num">1</span>FORM</div>
+          <h3>お問い合わせフォーム</h3>
+        </div>
+
+        <form onsubmit="event.preventDefault(); alert('お問い合わせを承りました。担当者よりご連絡いたします。');">
+          <div class="field">
+            <label>会社名 <span class="req">必須</span></label>
+            <input type="text" placeholder="株式会社○○" required>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label>担当者名 <span class="req">必須</span></label>
+              <input type="text" placeholder="山田 太郎" required>
+            </div>
+            <div class="field">
+              <label>部署・役職 <span class="opt">任意</span></label>
+              <input type="text" placeholder="経営企画部 部長">
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label>メールアドレス <span class="req">必須</span></label>
+              <input type="email" placeholder="example@company.co.jp" required>
+            </div>
+            <div class="field">
+              <label>電話番号 <span class="req">必須</span></label>
+              <input type="tel" placeholder="03-0000-0000" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>従業員規模 <span class="opt">任意</span></label>
+            <select>
+              <option value="">選択してください</option>
+              <option>10名以下</option>
+              <option>11〜50名</option>
+              <option>51〜100名</option>
+              <option>101〜300名</option>
+              <option>301名以上</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>ご相談内容 <span class="req">必須</span></label>
+            <div class="checkboxes">
+              <label class="checkbox"><input type="checkbox">無料相談を希望</label>
+              <label class="checkbox"><input type="checkbox">資料請求</label>
+              <label class="checkbox"><input type="checkbox">AI導入支援</label>
+              <label class="checkbox"><input type="checkbox">業務自動化</label>
+              <label class="checkbox"><input type="checkbox">AI研修</label>
+              <label class="checkbox"><input type="checkbox">その他</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>お問い合わせ詳細 <span class="opt">任意</span></label>
+            <textarea placeholder="現状の課題、検討中の業務領域、ご希望のスケジュールなどをご自由にご記入ください。"></textarea>
+            <div class="help">具体的にご記入いただけますと、より的確なご提案が可能です。</div>
+          </div>
+
+          <div class="field">
+            <label>個人情報の取り扱いについて <span class="req">必須</span></label>
+            <div class="privacy">
+              当社は、ご記入いただいた個人情報を、お問い合わせへのご対応、当社サービスのご案内、品質改善のために利用いたします。法令に基づく場合を除き、ご本人の同意なく第三者に提供することはございません。<br><br>
+              個人情報の開示・訂正・削除をご希望の場合は、お問い合わせ窓口までご連絡ください。詳細は当社プライバシーポリシーをご確認くださいませ。
+            </div>
+            <label class="privacy-check">
+              <input type="checkbox" required>
+              個人情報の取り扱いに同意いたします。
+            </label>
+          </div>
+
+          <div class="submit-area">
+            <button type="submit" class="btn btn-primary">この内容で送信する<span>→</span></button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-main" style="padding-top:64px;">
+      <div><a href="index.html" class="brand"><div class="brand-mark">天</div><div class="brand-text"><span class="ja">株式会社てんかい</span><span class="en">TENKAI Inc.</span></div></a><p class="desc">企業のAI導入を、ツール選定から運用・研修まで一貫してサポート。<br>中小企業の業務効率化を、確かな実装力で支えます。</p></div>
+      <div class="footer-col"><h4>SERVICES</h4><ul><li><a href="services.html">サービス内容</a></li><li><a href="flow.html">導入の流れ</a></li><li><a href="cases.html">導入事例</a></li><li><a href="training.html">AI研修</a></li></ul></div>
+      <div class="footer-col"><h4>COMPANY</h4><ul><li><a href="company.html">会社概要</a></li><li><a href="faq.html">よくあるご質問</a></li><li><a href="contact.html">お問い合わせ</a></li></ul></div>
+      <div class="footer-col"><h4>CONTACT</h4><ul><li>03-0000-0000</li><li>受付：平日 9:00 - 18:00</li><li>info@tenkai.example.co.jp</li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 TENKAI Inc. All Rights Reserved.</span><span>Privacy Policy ／ 特定商取引法に基づく表記</span></div>
+  </div>
+</footer>
+<script src="assets/common.js"></script>
+</body>
+</html>
