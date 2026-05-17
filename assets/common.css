@@ -1,4 +1,4 @@
-/* ===== AI社員導入支援サービス | 株式会社てんかい ===== */
+/* ===== デジタルトランスフォーメーション（DX）支援 | 株式会社てんかい ===== */
 
 :root {
   --navy: #0a1f44;
@@ -75,19 +75,19 @@ img { max-width: 100%; display: block; }
 }
 .brand-mark {
   width: 38px; height: 38px;
-  background: var(--navy);
-  color: #fff;
+  background: url('../logo.png') center/cover no-repeat;
+  color: transparent;
   display: grid; place-items: center;
   font-weight: 700;
   font-family: "Noto Serif JP", serif;
   letter-spacing: 0;
   border-radius: 2px;
   position: relative;
+  overflow: hidden;
+  font-size: 0;
 }
 .brand-mark::after{
-  content:"";
-  position:absolute; right:-3px; bottom:-3px;
-  width:10px; height:10px; background: var(--blue);
+  content:none;
 }
 .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
 .brand-text .ja { font-size: 15px; }
@@ -124,6 +124,93 @@ img { max-width: 100%; display: block; }
 .nav-cta:hover { background: var(--blue); }
 .nav-cta::before{
   content:""; width:6px; height:6px; background: var(--blue); display:inline-block;
+}
+
+.mobile-nav-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--gray-200);
+  background: #fff;
+  border-radius: 2px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex-direction: column;
+  cursor: pointer;
+}
+.mobile-nav-toggle span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: var(--navy);
+}
+
+.mobile-nav-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10,31,68,.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s;
+  z-index: 120;
+}
+.mobile-nav-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(88vw, 360px);
+  background: #fff;
+  transform: translateX(100%);
+  transition: transform .25s;
+  z-index: 121;
+  padding: 20px;
+  overflow-y: auto;
+  box-shadow: -12px 0 36px rgba(10,31,68,.16);
+}
+.mobile-nav-panel .close-btn {
+  width: 40px;
+  height: 40px;
+  margin-left: auto;
+  border: 1px solid var(--gray-200);
+  background: #fff;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--navy);
+  cursor: pointer;
+}
+.mobile-nav-list {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mobile-nav-list a {
+  display: block;
+  padding: 12px 10px;
+  color: var(--gray-700);
+  font-size: 15px;
+  border-bottom: 1px solid var(--gray-100);
+}
+.mobile-nav-list a.active {
+  color: var(--navy);
+  font-weight: 700;
+}
+.mobile-nav-list .nav-cta {
+  margin-left: 0;
+  margin-top: 10px;
+  justify-content: center;
+}
+body.mobile-nav-open {
+  overflow: hidden;
+}
+body.mobile-nav-open .mobile-nav-backdrop {
+  opacity: 1;
+  pointer-events: auto;
+}
+body.mobile-nav-open .mobile-nav-panel {
+  transform: translateX(0);
 }
 
 /* ===== Buttons ===== */
@@ -267,7 +354,7 @@ section { padding: 120px 0; }
   font-size: 15px;
 }
 .footer-cta .btns { display: flex; gap: 12px; flex-wrap: wrap; }
-.footer-cta .btn-primary { background: var(--navy); }
+.footer-cta .btn-primary { background: var(--navy); color: #fff; }
 .footer-cta .btn-primary:hover { background: var(--gray-900); }
 .footer-cta .btn-outline { background: transparent; color: #fff; border-color: #fff; }
 .footer-cta .btn-outline:hover { background: #fff; color: var(--blue); }
@@ -320,6 +407,33 @@ section { padding: 120px 0; }
   transform: translateY(0);
 }
 
+/* ===== Optional Page Visibility Control ===== */
+/* Set --show-cases and --show-members to 1 to show, 0 to hide */
+:root {
+  --show-cases: 0;
+  --show-members: 0;
+}
+
+/* Hide cases.html navigation links */
+a[href="cases.html"] {
+  display: calc(1px * var(--show-cases) - 1px);
+}
+
+/* Hide members.html navigation links */
+a[href="members.html"] {
+  display: calc(1px * var(--show-members) - 1px);
+}
+
+/* Hide cases section on homepage */
+[data-optional-section="cases"] {
+  display: calc(1px * var(--show-cases) - 1px);
+}
+
+/* Hide members section on homepage */
+[data-optional-section="members"] {
+  display: calc(1px * var(--show-members) - 1px);
+}
+
 /* ===== Utilities ===== */
 .center { text-align: center; }
 .muted { color: var(--gray-500); }
@@ -330,6 +444,7 @@ section { padding: 120px 0; }
   section { padding: 80px 0; }
   .section-title { font-size: 28px; }
   .nav { display: none; }
+  .mobile-nav-toggle { display: inline-flex; }
   .footer-main { grid-template-columns: 1fr 1fr; }
   .page-hero h1 { font-size: 32px; }
   .container { padding: 0 24px; }

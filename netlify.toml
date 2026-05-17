@@ -3,3 +3,21 @@
 
 [functions]
   directory = "netlify/functions"
+
+[[redirects]]
+  from = "http://www.tenkaigroup.jp/*"
+  to = "https://tenkaigroup.jp/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://tenkaigroup.jp/*"
+  to = "https://tenkaigroup.jp/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.tenkaigroup.jp/*"
+  to = "https://tenkaigroup.jp/:splat"
+  status = 301
+  force = true
